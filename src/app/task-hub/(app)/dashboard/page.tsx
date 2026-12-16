@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { TextInput } from "@/components/ui/text-input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { loadTasks, updateTaskStatus, deleteTask, type Task } from "@/lib/task-hub/storage";
@@ -19,6 +21,7 @@ const statusOptions: ComboOption[] = [
 ];
 
 export default function DashboardPage() {
+  const router = useRouter();
   const toast = useToast();
 
   const [q, setQ] = React.useState("");
@@ -41,7 +44,7 @@ export default function DashboardPage() {
       setLoading(false);
     }, 250);
     return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   React.useEffect(() => {
@@ -50,7 +53,7 @@ export default function DashboardPage() {
     }
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, []);
 
   const filtered = tasks
@@ -102,9 +105,9 @@ export default function DashboardPage() {
                   sortable: true,
                   sortValue: (r) => r.title,
                   cell: (r) => (
-                    <a className="hover:underline" href={`/a11y_components/task-hub/tasks/${r.id}`}>
+                    <Link className="hover:underline" href={`/task-hub/tasks/view?id=${r.id}`}>
                       {r.title}
-                    </a>
+                    </Link>
                   )
                 },
                 {
@@ -130,7 +133,7 @@ export default function DashboardPage() {
                     >
                       <PopoverItem
                         onSelect={() => {
-                          window.location.href = `/a11y_components/task-hub/tasks/${r.id}`;
+                          router.push(`/task-hub/tasks/view?id=${r.id}`);
                         }}
                       >
                         Open

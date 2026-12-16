@@ -10,14 +10,14 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           <div className="mt-4 text-xs font-semibold text-mutedFg">Guides</div>
           <ul className="mt-2 space-y-2 text-sm">
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/accessibility-checklist">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/accessibility-checklist">
                 Accessibility Checklist
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/performance">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/performance">
                 Performance
-              </a>
+              </Link>
             </li>
           </ul>
 
@@ -30,54 +30,54 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
             </li>
 
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/button">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/button">
                 Button
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/text-input">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/text-input">
                 TextInput
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/modal">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/modal">
                 Modal
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/toast">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/toast">
                 Toast
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/tabs">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/tabs">
                 Tabs
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/skeleton">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/skeleton">
                 Skeleton
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/data-table">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/data-table">
                 DataTable
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/combobox">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/combobox">
                 Combobox
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/drawer">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/drawer">
                 Drawer
-              </a>
+              </Link>
             </li>
             <li>
-              <a className="text-mutedFg hover:text-fg" href="/a11y_components/docs/popover">
+              <Link className="text-mutedFg hover:text-fg" href="/docs/popover">
                 Popover
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

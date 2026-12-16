@@ -26,9 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/docs" className="text-sm text-mutedFg hover:text-fg">
                   Docs
                 </Link>
-                <a href="/a11y_components/task-hub/login" className="text-sm text-mutedFg hover:text-fg">
+                <Link href="/task-hub/login" className="text-sm text-mutedFg hover:text-fg">
                   Task Hub
-                </a>
+                </Link>
               </div>
 
               <ThemeControls />

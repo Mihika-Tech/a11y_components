@@ -4,7 +4,7 @@ test("login -> create task -> view details -> mark done from dashboard", async (
   // Login
   await page.goto("/task-hub/login");
   await page.getByLabel("Email").fill("test@example.com");
-  await page.getByLabel("Password").fill("password123");
+  await page.getByLabel("Password", { exact: true }).fill("password123");
   await page.getByRole("button", { name: "Sign in" }).click();
 
   await expect(page).toHaveURL(/\/task-hub\/dashboard/);
@@ -18,14 +18,16 @@ test("login -> create task -> view details -> mark done from dashboard", async (
   await page.getByLabel("Description").fill("Use popover actions menu and confirm status updates.");
   await page.getByRole("button", { name: "Create" }).click();
 
-  await expect(page).toHaveURL(/\/task-hub\/tasks\/t_/);
+  await expect(page).toHaveURL(/\/task-hub\/tasks\/view\?id=t_/);
   await expect(page.getByRole("heading", { level: 2 })).toContainText(title);
 
   // Back to dashboard and use Actions menu
   await page.goto("/task-hub/dashboard");
   await expect(page).toHaveURL(/\/task-hub\/dashboard/);
 
-  const actions = page.getByRole("button", { name: "Actions" }).first();
+  // Use the Actions button in *this* task's row, not just the first one on the page
+  const row = page.getByRole("row").filter({ hasText: title });
+  const actions = row.getByRole("button", { name: "Actions" });
   await expect(actions).toBeVisible();
 
   await actions.click();
@@ -34,6 +36,5 @@ test("login -> create task -> view details -> mark done from dashboard", async (
   await page.getByRole("menuitem", { name: "Mark as done" }).click();
 
   // Assert status change in a row (scoped)
-  const row = page.getByRole("row").filter({ hasText: title });
   await expect(row).toContainText("Done");
 });

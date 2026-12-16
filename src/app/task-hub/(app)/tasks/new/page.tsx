@@ -48,7 +48,7 @@ export default function NewTaskPage() {
 
     const t = createTask({ title, description });
     toast.success("Task created", "Redirecting to task details.");
-    router.push(`/task-hub/tasks/${t.id}`);
+    router.push(`/task-hub/tasks/view?id=${t.id}`);
   }
 
   return (

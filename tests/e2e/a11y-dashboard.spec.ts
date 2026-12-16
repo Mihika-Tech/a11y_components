@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("dashboard has no serious a11y violations", async ({ page }) => {
   await page.goto("/task-hub/login");
   await page.getByLabel("Email").fill("test@example.com");
-  await page.getByLabel("Password").fill("password123");
+  await page.getByLabel("Password", { exact: true }).fill("password123");
   await page.getByRole("button", { name: "Sign in" }).click();
 
   await page.goto("/task-hub/dashboard");

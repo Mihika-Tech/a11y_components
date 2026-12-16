@@ -32,6 +32,18 @@ export function Popover({
 
   const requestClose = React.useCallback(() => onOpenChange(false), [onOpenChange]);
 
+  // The menu renders through <Portal>, which mounts one effect *after* this component.
+  // So focusing the first item inside the effect below found nothing, and keyboard users were
+  // left on the trigger with arrow keys doing nothing. A callback ref runs the moment the
+  // panel element actually attaches to the DOM, so focus moves into the menu reliably.
+  const attachPanel = React.useCallback((node: HTMLDivElement | null) => {
+    panelRef.current = node;
+    if (node) {
+      const first = node.querySelector<HTMLElement>('[role="menuitem"]') ?? node;
+      first.focus();
+    }
+  }, []);
+
   const [pos, setPos] = React.useState<{ top: number; left: number; minWidth: number }>({
     top: 0,
     left: 0,
@@ -95,22 +107,19 @@ export function Popover({
     };
 
     const onScrollOrResize = () => updatePosition();
+    const trigger = triggerRef.current; // captured now, used to return focus on close
 
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("mousedown", onMouseDown);
     window.addEventListener("scroll", onScrollOrResize, true);
     window.addEventListener("resize", onScrollOrResize);
 
-    // focus first item
-    const first = panelRef.current?.querySelector<HTMLElement>('[role="menuitem"]') ?? panelRef.current;
-    first?.focus();
-
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("scroll", onScrollOrResize, true);
       window.removeEventListener("resize", onScrollOrResize);
-      triggerRef.current?.focus?.();
+      trigger?.focus?.();
     };
   }, [open, requestClose, closeOnTab, updatePosition]);
 
@@ -129,7 +138,7 @@ export function Popover({
       {open ? (
         <Portal>
           <div
-            ref={panelRef}
+            ref={attachPanel}
             role="menu"
             tabIndex={-1}
             style={{ top: pos.top, left: pos.left, minWidth: pos.minWidth, position: "fixed" }}

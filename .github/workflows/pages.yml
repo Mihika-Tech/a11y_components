@@ -39,14 +39,12 @@ jobs:
       - name: Unit tests
         run: npm run test:run
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-
-      # - name: E2E tests
-      #   run: npm run e2e
+      # E2E tests run in ci.yml on every push; no need to repeat them here.
 
       - name: Build static export
         run: npm run build
+        env:
+          PAGES_BASE_PATH: /a11y_components
 
       - name: Add .nojekyll
         run: touch out/.nojekyll
